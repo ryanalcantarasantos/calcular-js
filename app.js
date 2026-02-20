@@ -6,22 +6,23 @@ const entradaDeDados = readline.createInterface({
 })
 
 entradaDeDados.question('Qual é o valor 1? ', function(valor1) {
-    let valorUm = valor1
+    let valorUm = Number(valor1.replace(',', '.'))
 
     entradaDeDados.question('Qual é o valor 2? ', function(valor2) {
-        let valorDois = valor2
+        let valorDois = Number(valor2.replace(',', '.'))
 
         entradaDeDados.question('Qual operação você quer fazer? :', function(operacao) {
             let escolhaUsuario = operacao
 
-        let validarApp = require('./modulo/validar.js')
-        let validarOperador = require('./modulo/validar.js')
-
-        let retorno = validarOperador.validarOperador(valorUm, valorDois, escolhaUsuario)
-        console.log(retorno)
-
-        let retorno2 = validarOperador.validarOperador(valorUm, valorDois, escolhaUsuario)
+        let valido = require('./modulo/validar.js')
+        let calculo = require ('./modulo/calculo.js')
+        
             
+        let retorno = valido.validarApp(valorUm, valorDois, escolhaUsuario)
+        let retornoDois = calculo.calcular(valorUm, valorDois, escolhaUsuario)
+
+        console.log(retorno)
+        console.log(retornoDois.replace('.', ','))
 
 
         })
